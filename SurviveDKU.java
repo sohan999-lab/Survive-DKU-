@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class SurviveDKU {
     // 游戏数值
-    static int academics = 5;
+    static int acadefffffffrfrrfrfmics = 5;
     static int energy = 5;
     static int happiness = 5;
     static int money = 10;
