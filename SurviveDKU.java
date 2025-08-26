@@ -1,27 +1,29 @@
 import java.util.Scanner;
 
-public class SurviveDKU {
-    // 游戏数值
+public class SurviveDKU2 {
+
     static int academics = 5;
     static int energy = 5;
     static int happiness = 5;
     static int money = 10;
     static int health = 5;
     static int mood = 5;
-
+    static int social = 5;
+    
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         morning(sc);
         sc.close();
     }
 
-    // 🌞 早晨
+    // Morning
     public static void morning(Scanner sc) {
         showStats();
-        System.out.println("🌞 It's 8:00 AM. You wake up in your dorm at DKU.");
-        System.out.println("1. Go to cafeteria for breakfast 🍚");
-        System.out.println("2. Order delivery 🛵");
-        System.out.println("3. Sleep 5 more minutes 😴");
+        System.out.println(" It's 8:15 AM. You wake up in your dorm at DKU.🌄");
+        System.out.println("1. Go to cafeteria for some nice breakfast 🍞 ");
+        System.out.println("2. Order delivery 🥡 ");
+        System.out.println("3. Sleep for 5 more minutes 😴");
+        System.out.println("4. Go to class and do some preview");
         System.out.print("Enter your choice: ");
 
         String choice = sc.nextLine();
@@ -32,32 +34,38 @@ public class SurviveDKU {
         } else if (choice.equals("3")) {
             energy += 1; academics -= 2; mood -= 1;
             oversleepEvent(sc);
-        } else {
+        } else if (choice.equals("4")) {
+            energy -= 1; academics -= 2;
+            morningClass(sc);
+        }else {
             morning(sc);
         }
     }
 
-    // 🍚 食堂事件
+    // Cafeteria event
     public static void cafeteriaEvent(Scanner sc) {
-        System.out.println("\n🍚 You went to the cafeteria.");
+        System.out.println("\n You went to the cafeteria.");
         System.out.println("While waiting in line, something happens...");
-        if (Math.random() < 0.5) { // 50% 概率遇到教授
-            System.out.println("👨‍🏫 You meet your professor in the queue and chat about your major!");
-            academics += 2; mood += 2;
-        } else {
-            System.out.println("⏰ The line was super long, you are almost late to class.");
+        if (Math.random() < 0.3) { // 40% possibility of meeting your professor
+            System.out.println("You meet your professor in the queue and chat about your major!");
+            academics += 2; mood += 2; social +=2;
+        } else if (Math.random()<0.8){ // 40% possibility of meeting your classmate
+            System.out.println("You meet your classmate for CS201 in the queue. You chatted with him and found out that he also stayed up late yesterday to write codes! ");
+            mood +=2; social +=2;
+        } else{ // 20% possibility of being late for class
+            System.out.println("The line was super long, you are almost late for class.⏰");
             academics -= 1; mood -= 1;
         }
-        money -= 2; energy += 2;
+        money -= 1; energy += 2; 
         morningClass(sc);
     }
 
-    // 🛵 外卖事件
+    // Food Delivery
     public static void deliveryEvent(Scanner sc) {
-        System.out.println("\n🛵 You ordered delivery.");
-        if (Math.random() < 0.7) { // 70% 成功
+        System.out.println("\n You ordered delivery.");
+        if (Math.random() < 0.95) { // 80%possibility of successfully getting your delivery 
             System.out.println("✅ Your food arrived safely!");
-            energy += 2; money -= 3;
+            energy += 2; money -= 2;
         } else {
             System.out.println("❌ Oh no! Someone stole your delivery!");
             money -= 3; mood -= 2;
@@ -65,13 +73,13 @@ public class SurviveDKU {
         morningClass(sc);
     }
 
-    // 📖 上课事件
+    // Class
     public static void morningClass(Scanner sc) {
         showStats();
-        System.out.println("\n📖 You are in class. There's a surprise quiz!");
+        System.out.println("\n You are in class. There's a surprise quiz!📖");
         System.out.println("1. Try your best (+Academics, -Energy)");
         System.out.println("2. Cheat (50% chance succeed)");
-        System.out.println("3. Sleep in class (+Energy, -Academics, -Health)");
+        System.out.println("3. Just scribble something on the quiz and ... sleep!(+Energy, -Academics)");
         System.out.print("Enter your choice: ");
 
         String choice = sc.nextLine();
@@ -79,29 +87,29 @@ public class SurviveDKU {
             academics += 2; energy -= 1;
         } else if (choice.equals("2")) {
             if (Math.random() < 0.5) {
-                System.out.println("🚨 You got caught cheating! Big penalty!");
+                System.out.println("You got caught cheating! Big penalty!🚨");
                 academics -= 3; mood -= 2;
             } else {
-                System.out.println("😎 You cheated successfully... but guilt lingers.");
+                System.out.println(" You cheated successfully... but guilt lingers.😭");
                 academics += 1; mood -= 1;
             }
         } else if (choice.equals("3")) {
-            energy += 2; academics -= 2; health -= 1;
+            energy += 2; academics -= 1;
         }
         noon(sc);
     }
 
-    // 😴 迟到事件
+    // Late for class
     public static void oversleepEvent(Scanner sc) {
-        System.out.println("\n😴 You overslept and missed class material.");
+        System.out.println("\n You overslept and missed class material.😴");
         academics -= 2; happiness -= 1;
         noon(sc);
     }
 
-    // ☀️ 中午
+    // Noon
     public static void noon(Scanner sc) {
         showStats();
-        System.out.println("\n☀️ Noon. What do you want to do?");
+        System.out.println("\n Noon. What do you want to do?");
         System.out.println("1. Lunch with friends (+Happiness, -Money)");
         System.out.println("2. Study in library (+Academics, -Energy)");
         System.out.println("3. Explore campus (random event!)");
@@ -118,14 +126,14 @@ public class SurviveDKU {
         afternoon(sc);
     }
 
-    // 🌳 校园探索事件
+    // Explore
     public static void campusExploreEvent(Scanner sc) {
         double r = Math.random();
         if (r < 0.33) {
-            System.out.println("🐱 You meet a stray cat. It makes you happy!");
+            System.out.println(" You meet a stray cat. It makes you happy!🐱");
             mood += 2; happiness += 1;
         } else if (r < 0.66) {
-            System.out.println("🐾 The cat bites you! You need to visit the clinic.");
+            System.out.println(" The cat bites you! You need to visit the clinic.🐱");
             health -= 2; money -= 5; mood -= 2;
         } else {
             System.out.println("🏞️ You discover a quiet spot and feel relaxed.");
@@ -133,10 +141,10 @@ public class SurviveDKU {
         }
     }
 
-    // 🌆 下午
+    // Afternoon
     public static void afternoon(Scanner sc) {
         showStats();
-        System.out.println("\n🌆 Afternoon free time. What do you want to do?");
+        System.out.println("\n Afternoon free time. What do you want to do?");
         System.out.println("1. Sports (+Health, +Mood, -Energy)");
         System.out.println("2. Online shopping (-Money, +Mood)");
         System.out.println("3. Gaming with friends (+Happiness, -Academics)");
@@ -153,12 +161,12 @@ public class SurviveDKU {
         evening(sc);
     }
 
-    // 🌙 晚上
+    // Night
     public static void evening(Scanner sc) {
         showStats();
-        System.out.println("\n🌙 Evening time. What do you want to do?");
+        System.out.println("\n Evening time. What do you want to do?🌃");
         System.out.println("1. Study for tomorrow (+Academics, -Energy)");
-        System.out.println("2. Watch a movie (+Happiness, -Energy, -Money)");
+        System.out.println("2. Watch a movie (+Happiness, -Energy)");
         System.out.println("3. Sleep early (+Energy, +Health)");
         System.out.print("Enter your choice: ");
 
@@ -173,7 +181,7 @@ public class SurviveDKU {
         endDay();
     }
 
-    // ✅ 一天总结
+    // End of the day
     public static void endDay() {
         showStats();
         System.out.println("\n✅ End of the day! Final evaluation:");
@@ -185,9 +193,9 @@ public class SurviveDKU {
         else System.out.println("🎉 You survived the day at DKU successfully!");
     }
 
-    // 🔎 显示数值
+    // Value
     public static void showStats() {
         System.out.println("\n[Stats] 🎓Academics=" + academics + " ⚡Energy=" + energy + " 😀Happiness=" + happiness +
-                " 💰Money=" + money + " ❤️Health=" + health + " 😎Mood=" + mood);
+                " 💰Money=" + money + " ❤️Health=" + health + " 😎Mood=" + mood + " 🧑‍🤝‍🧑Social=" +social);
     }
 }
